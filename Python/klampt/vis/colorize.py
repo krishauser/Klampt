@@ -271,9 +271,9 @@ def colorize(object : Union[Geometry3D,PointCloud,TriangleMesh,Heightmap,Appeara
             else:
                 assert isinstance(geometrydata,TriangleMesh)
                 if feature == 'vertices':
-                    normals = geometrydata.vertexNormals(geometrydata)
+                    normals = geometrydata.vertexNormals()
                 else:
-                    normals = geometrydata.triangleNormals(geometrydata)
+                    normals = geometrydata.triangleNormals()
         if feature == 'faces':
             assert isinstance(geometrydata,TriangleMesh)
             if lighting is not None or value in ['position','x','y','z']:
