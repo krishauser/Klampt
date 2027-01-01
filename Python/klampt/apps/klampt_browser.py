@@ -637,13 +637,13 @@ class ResourceBrowser(QtWidgets.QMainWindow):
                 reply = QtWidgets.QMessageBox.question(self, "Unsaved changes", "Would you like to save changes to " + ', '.join(self.modified)+ "?",
                                         QtWidgets.QMessageBox.StandardButton.Yes|QtWidgets.QMessageBox.StandardButton.No)
                 if reply == QtWidgets.QMessageBox.StandardButton.Yes:
-                    save(self.active[fn],fn)
+                    save(self.active[fn].obj,fn)
                     self.modified.remove(fn)
             else:
                 reply = QtWidgets.QMessageBox.question(self, "Unsaved changes", "Would you like to save changes to " + ', '.join(self.modified)+ "?",
                                         QtWidgets.QMessageBox.Yes|QtWidgets.QMessageBox.No)
                 if reply == QtWidgets.QMessageBox.Yes:
-                    save(self.active[fn],fn)
+                    save(self.active[fn].obj,fn)
                     self.modified.remove(fn)
         s = self.active[fn]
         del self.active[fn]
